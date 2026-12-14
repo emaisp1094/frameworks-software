@@ -1,0 +1,89 @@
+Java es un lenguaje de programación orientado a objetos de propósito general, diseñado para ser seguro, portátil y de alto rendimiento.
+Gracias a su Máquina Virtual (JVM), el cual es el entorno de ejecución que traduce el código de Java a instrucciones comprensibles para cada sistema operativo, funciona en cualquier sistema operativo sin modificar el código.
+
+Tiene su origen en 1991 por James Gosling en Sun Microsystems bajo el nombre Oak para electrodomésticos; fue lanzado oficialmente en 1995 como Java e impulsado por el auge de Internet.
+
+Es usado en bastantes ámbitos, como: 
+Desarrollo empresarial. 
+Aplicaciones móviles en Android
+Computación en la nube 
+Dispositivos inteligentes
+
+
+En Java, una variable es un espacio en memoria con un nombre y un tipo de dato específico que guarda un valor mientras se ejecuta tu programa.
+
+Para crear una variable primero indicas el tipo de dato, luego el nombre y cierras con punto y coma (;).
+
+Existen diferentes tipos de variables en uso, pero las mas importantes son:
+
+Integer, para introducir valores numéricos enteros.
+double, para introducir valores numéricos en decimal.
+String, para introducir variables de texto.
+char, para introducir variables de caracteres, usualmente de letras.
+Boolean, para introducir valores con solo 2 condiciones (true y false).
+
+
+En Java, el control de flujo define el orden en las que las instrucciones se ejecutan mediante condicionales o bucles.
+
+Las condicionales ejecutan un codigo mediante una condicion, siempre y cuando es cunploda (es true).
+Las mas importantes son:
+
+If / else if / else, las cuales evalua la condicion booleana (si es que se cumple) para ejecutarlo.
+switch, la cual selecciona entre multiples valores discretos dentro de una expresion de variable.
+
+Los bucles repiten la ejecucion de un codigo varias veces mientras la condicon sea true (La condicion se cumpla).
+Las mas importantes son:
+
+for, para cuando quieres repetir un codigo un numero finito de veces, mientras se cumpla la condicion.
+while, para cuando quieres repetir un codigo mientras sea true (su condicon se cumple); se evalua antes de entrar.
+do-while, para cuando quieres ejecutar un codigo antes de evaluar su condicon verdadera.
+
+Tambien existe las sentencias de salto, que sirven para cambair el flujo de un bucle.
+(break, return);
+
+
+Los operaadores son los simbolos matematicos que se utilizan para modificar valores y variables dentro de un metodo.
+
+Existen diferentes tipos de operadores para usarse en Java, como:
+
+Aritmeticos: Realizan calculos basicos matematicos
+    + (suma), - (resta), *(multiplicacion), /(divison), %(modulo o residuo)
+    OJO: Si un valor Integer recibe un decimal, se cortaran los decimales.
+
+Asignacion: Guardan o actualizan el valor de una variable.
+    = (Asignar el valor), += (sumar un valor a otro establecido), -= (restarle un valor a otro establecido),
+    *= (multiplicar un valor a otro establecido), /= (divir un valor a otro establecido),
+    %= (Sacar el modulo de un valor entre al establecido)
+
+Relacionales (Comparacion): Comparan dos valores y devuelven true o false.
+    == (igual que), != (no es igual que), >, <, >=, <=.
+
+Logicos: Combinan o niegan expresiones booleanas (true / false), usualmente de condiciones comparativas..
+    && (AND: Verdadero si ambos son true), || (OR: Verdadero si al menos una es true),
+    ! (NOT: Invierte el valor).
+
+Unarios: Actuan solo sobre un valor.
+    ++ (incrementa en 1), -- (decrementa en 1).
+    
+
+Un arreglo es una estructura de datos de un tamaño fijo que guarda varios valores del mismo tipo en una sola variable.
+OJO: En muchos casos, los arreglos empiezan en el indice 0.
+
+Se declaran de esta manera:
+        int[] variable = new int[3];
+        En este caso, existen 3 enteros, todos inciando en 0.
+    o
+        String[] frutas = {"Manzanas", "Piña", "Uva"};
+        En este caso, las variables ya tienen un numero asignado. EJemplo, si quiero
+        imprimir el valor 2 de frutas, me imprimira "Uva".
+
+
+Una clase es la plantilla o molde que define los datos (atributos) y comportamientos (metodos) que tendran
+los objetos creados a partir de ella.
+
+Un objeto es el resultado que obtiene los atributos y metodos que se establecen dentro de su clase.
+
+Las calses son caracterizadas por tres distintos elementos:
+    Atributos: Son los que generan las caracteristicas o estado del objeto.
+    Constructores: Metodos especiales con el mismo nombre de la clase que inicializan el objeto al crearse.
+    Metodos: Las funciones que definen lo que el objeto puede hacer.

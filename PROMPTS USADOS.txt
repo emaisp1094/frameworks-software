@@ -1,0 +1,9 @@
+PROMPTS USADOS:
+
+GEMINI:
+"Estoy haciendo una guia de java, en java, para quienes no saben mucho de java. ¿Que conceptos puedo explicar?"
+"¿Como puedo leer un txt en java, y luego a pasarlo a un array?"
+"El arregloLineas se puede definir afuera del try?"
+"Hazme un pequeño quiz para principiantes de Java de 10 preguntas, pueden ser abiertas o cerradas"
+"Mejor crea 10 preguntas en base a la informacion brindada en el archivo .txt. Tambien no importa si sean abiertas o cerradas." ADJUNTADO CON ARCHIVO .TXT
+"Como puedo resetear un arraylist para que no tenga valores?"

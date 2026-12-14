@@ -1,0 +1,377 @@
+import java.util.Scanner;
+import java.util.ArrayList;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.io.IOException;
+import java.util.List;
+public class Main
+{
+	public static void main(String[] args) {
+	    //Leer Archivo
+	    ArrayList<String> Lineas = new ArrayList<>();
+		Path ruta = Path.of("conceptos.txt");
+		Scanner sc = new Scanner (System.in);
+	    int vida = 120;
+	    final int daño= 30;
+	    int preguntas = 10;
+	    boolean instructivo = true;
+	    boolean quiz = false;
+	    int aciertos=0;
+	    int errores=0;
+	    int j=0;
+	    int opcion=0;
+	    int leerinicio = 0;
+	    int leerfin = 0;
+	    boolean juego=true;
+	    ArrayList<String> preguntasFalladas = new ArrayList<>();
+	    List<String> lineas = new ArrayList<>();
+	    
+	    try{
+    	    lineas = Files.readAllLines(ruta);
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
+	    
+	    System.out.println("=========================");
+	    System.out.println("      Guia de Java");
+	    System.out.println("=========================");
+	    
+	 
+	    do {
+	         System.out.println("\n" + "==================" + "\n" + "1. Sobre Java" + "\n" + "2. Variables" + 
+        "\n" + "3. Control de Flujo" + "\n" + "4. Operadores" + "\n"
+        + "5. Arreglos" + "\n" + "6. Clases y Objetos" + "\n" + 
+        "7. QUIZ");
+	        System.out.println("\n" + "Elige tu opcion:");
+	        opcion = sc.nextInt();
+	        
+	        
+	        switch (opcion) {
+	        case 1: 
+	            leerinicio = 0;
+	            leerfin=10;
+	            System.out.println("======= SOBRE JAVA ========");
+	            for(int i =leerinicio; i<leerfin;i++)
+	            {
+	                String linea = lineas.get(i);
+	                System.out.println(linea);
+	            }
+	            break;
+	        case 2:
+	            leerinicio = 12;
+	            leerfin = 23;
+	            System.out.println("===== VARIABLES =====");
+	            for(int i =leerinicio; i<leerfin;i++)
+	            {
+	                String linea = lineas.get(i);
+	                System.out.println(linea);
+	            }
+	        break;
+	        case 3:
+	            leerinicio = 25;
+	            leerfin = 42;
+	            System.out.println("===== CONTROL DE FLUJO =====");
+	            for(int i =leerinicio; i<leerfin;i++)
+	            {
+	                String linea = lineas.get(i);
+	                System.out.println(linea);
+	            }
+	            break;
+	       case 4:
+	           leerinicio = 44;
+	            leerfin = 66;
+	            System.out.println("===== OPERADORES =====");
+	            for(int i =leerinicio; i<leerfin;i++)
+	            {
+	                String linea = lineas.get(i);
+	                System.out.println(linea);
+	            }
+	           break;
+	       case 5:
+	           leerinicio = 68;
+	            leerfin = 78;
+	            System.out.println("===== ARREGLOS =====");
+	            for(int i =leerinicio; i<leerfin;i++)
+	            {
+	                String linea = lineas.get(i);
+	                System.out.println(linea);
+	            }
+	           break;
+	       case 6:
+	           leerinicio = 80;
+	            leerfin = 89;
+	            System.out.println("===== CLASES Y OBJETOS =====");
+	            for(int i =leerinicio; i<leerfin;i++)
+	            {
+	                String linea = lineas.get(i);
+	                System.out.println(linea);
+	            }
+	           break;
+	           case 7:
+	               instructivo = false;
+	           break;
+	    }
+	    
+	    
+	    if (instructivo == false){
+	        System.out.println("Estas a punto de relizar el quiz adjunto. ¿Estas preparado?"
+	        + "\n" + "1. Si, estoy preparado ==== 2. No, quiero revisar la guia");
+	        opcion = sc.nextInt();
+	        if (opcion == 1) {
+	            quiz = true;
+	        } else {
+	            instructivo = true;
+	        }
+	    }
+	    
+	    
+	    if (quiz == true){
+	     j = 1;
+	     String opciones = sc.nextLine();
+	    do {
+	    switch(j){
+	        case 1:
+	            String preg1 = "1. ¿En qué año se originó originalmente el lenguaje bajo el nombre de Oak y quién lo creó según el documento?";
+                System.out.println(preg1 + "\n" + "a) 1995 por James Gosling para Android  b) 1991 por James Gosling en Sun Microsystems  c) 1991 para computación en la nube  d) 1995 en Sun Microsystems como Oak");
+	            opciones = sc.nextLine();
+	            if (opciones.equals("b") || opciones.equals("B")) {
+	                System.out.println("¡Correcto!");
+	                aciertos++;
+	            } else {
+	                System.out.println("Incorrecto.");
+	                errores++;
+	                vida -= daño;
+	                preguntasFalladas.add(preg1 + " (b)");
+	            }
+	            j++;
+	        break;
+	        case 2:
+	            String preg2 = "2. ¿Cuál es la función de la Máquina Virtual (JVM)?";
+System.out.println(preg2 + "\n" + "a) Traducir el código de Java a instrucciones comprensibles para cada sistema operativo  b) Convertir otros lenguajes para Android  c) Reemplazar variables y métodos  d) Modificar el código manualmente antes de ejecutarlo");
+	            opciones = sc.nextLine();
+	            if (opciones.equals("a") || opciones.equals("A")) {
+	                System.out.println("¡Correcto!");
+	                aciertos++;
+	                if (vida < 120) {
+	                    vida += 5;
+	                }
+	            } else {
+	                System.out.println("Incorrecto.");
+	                errores++;
+	                vida -= daño;
+	                preguntasFalladas.add(preg2 + " (a)");
+	            }
+	            j++;
+	        break;
+	        case 3:
+	            String preg3 = "3. ¿Qué tipo de dato se utiliza para valores con solo dos condiciones (true y false) y con qué signo se cierra al crear una variable?";
+System.out.println(preg3 + "\n" + "a) char y dos puntos (:)  b) double y coma (,)  c) String y sin cierre  d) Boolean y punto y coma (;)");
+	             opciones = sc.nextLine();
+	            if (opciones.equals("d") || opciones.equals("D")) {
+	                System.out.println("¡Correcto!");
+	                aciertos++;
+	                if (vida < 120) {
+	                    vida += 5;
+	                }
+	            } else {
+	                System.out.println("Incorrecto.");
+	                errores++;
+	                vida -= daño;
+	                preguntasFalladas.add(preg3 + " (d)");
+	            }
+	            j++;
+	        break;
+	        case 4:
+	            String preg4 = "4. ¿Cuál es la diferencia clave entre un bucle while y un bucle do-while según el texto?";
+System.out.println(preg4 + "\n" + "a) while es para repeticiones finitas y do-while para valores discretos  b) while evalúa la condición antes de entrar y do-while ejecuta el código antes de evaluar  c) while ejecuta primero y do-while evalúa primero  d) No tienen ninguna diferencia");
+	             opciones = sc.nextLine();
+	            if (opciones.equals("b") || opciones.equals("B")) {
+	                System.out.println("¡Correcto!");
+	                aciertos++;
+	                if (vida < 120) {
+	                    vida += 5;
+	                }
+	            } else {
+	                System.out.println("Incorrecto.");
+	                errores++;
+	                vida -= daño;
+	                preguntasFalladas.add(preg4 + " (b)");
+	                if (vida <= 0){
+	                    vida = 0;
+	                    j = 11;
+	                }
+	            }
+	            j++;
+	        break;
+	        case 5:
+	            String preg5 = "5. ¿Qué sentencias se mencionan como sentencias de salto para cambiar el flujo de un bucle?";
+System.out.println(preg5 + "\n" + "a) if, else  b) ++, --  c) break, return  d) &&, ||");
+	             opciones = sc.nextLine();
+	            if (opciones.equals("c") || opciones.equals("C")) {
+	                System.out.println("¡Correcto!");
+	                aciertos++;
+	                if (vida < 120) {
+	                    vida += 5;
+	                }
+	            } else {
+	                System.out.println("Incorrecto.");
+	                errores++;
+	                vida -= daño;
+	                preguntasFalladas.add(preg5 + "(c)");
+	                if (vida <= 0){
+	                    vida = 0;
+	                    j = 11;
+	                }
+	            }
+	            j++;
+	        break;
+	        case 6:
+	            String preg6 = "6. ¿Qué ocurre si un valor de tipo Integer recibe un decimal?";
+System.out.println(preg6 + "\n" + "a) Se cortarán los decimales  b) Se convierte automáticamente a String  c) El programa se detiene  d) Se multiplica por 10");
+	             opciones = sc.nextLine();
+	            if (opciones.equals("a") || opciones.equals("A")) {
+	                System.out.println("¡Correcto!");
+	                aciertos++;
+	                if (vida < 120) {
+	                    vida += 5;
+	                }
+	            } else {
+	                System.out.println("Incorrecto.");
+	                errores++;
+	                vida -= daño;
+	                preguntasFalladas.add(preg6 + " (a)");
+	                if (vida <= 0){
+	                    vida = 0;
+	                    j = 11;
+	                }
+	            }
+	            j++;
+	        break;
+	        case 7:
+	            String preg7 = "7. ¿Qué hace el operador lógico ! (NOT) y qué hace && (AND)?";
+System.out.println(preg7 + "\n" + "a) ! suma valores y && resta valores  b) ! es true si una es true y && invierte el valor  c) ! compara desigualdad y && incrementa en 1  d) ! invierte el valor y && es verdadero si ambos son true");
+	             opciones = sc.nextLine();
+	            if (opciones.equals("d") || opciones.equals("D")) {
+	                System.out.println("¡Correcto!");
+	                aciertos++;
+	                if (vida < 120) {
+	                    vida += 5;
+	                }
+	            } else {
+	                System.out.println("Incorrecto.");
+	                errores++;
+	                vida -= daño;
+	                preguntasFalladas.add(preg7 + "(d)");
+	                if (vida <= 0){
+	                    vida = 0;
+	                    j = 11;
+	                }
+	            }
+	            j++;
+	        break;
+	        case 8:
+	            String preg8 = "8. En el ejemplo String[] frutas = {\"Manzanas\", \"Piña\", \"Uva\"}; ¿qué se imprime si se pide el valor 2?";
+System.out.println(preg8 + "\n" + "a) Manzanas  b) Piña  c) Uva  d) 0");
+	             opciones = sc.nextLine();
+	            if (opciones.equals("C") || opciones.equals("c")) {
+	                System.out.println("¡Correcto!");
+	                aciertos++;
+	                if (vida < 120) {
+	                    vida += 5;
+	                }
+	            } else {
+	                System.out.println("Incorrecto.");
+	                errores++;
+	                vida -= daño;
+	                preguntasFalladas.add(preg8 + " (c)");
+	                if (vida <= 0){
+	                    vida = 0;
+	                    j = 11;
+	                }
+	            }
+	            j++;
+	        break;
+	        case 9:
+	            String preg9 = "9. ¿Cómo define el texto la relación entre una clase y un objeto en Java?";
+System.out.println(preg9 + "\n" + "a) La clase es la plantilla o molde y el objeto es el resultado que obtiene sus atributos y métodos  b) El objeto es el molde que crea a la clase  c) Son exactamente lo mismo  d) La clase es un bucle y el objeto un operador");
+	             opciones = sc.nextLine();
+	            if (opciones.equals("a") || opciones.equals("A")) {
+	                System.out.println("¡Correcto!");
+	                aciertos++;
+	                if (vida < 120) {
+	                    vida += 5;
+	                }
+	            } else {
+	                System.out.println("Incorrecto.");
+	                errores++;
+	                vida -= daño;
+	                preguntasFalladas.add(preg9 + " (a)");
+	                if (vida <= 0){
+	                    vida = 0;
+	                    j = 11;
+	                }
+	            }
+	            j++;
+	        break;
+	        case 10:
+	            String preg10 = "10. ¿Cuáles son los tres elementos que caracterizan a las clases y qué hace un constructor?";
+System.out.println(preg10 + "\n" + "a) Variables, bucles y arreglos; borra el objeto  b) Atributos, constructores y métodos; inicializa el objeto al crearse  c) Condicionales, operadores y JVM; traduce el código  d) Atributos, paquetes y bucles; define true y false");
+	             opciones = sc.nextLine();
+	            if (opciones.equals("b") || opciones.equals("B")) {
+	                System.out.println("¡Correcto!");
+	                aciertos++;
+	                if (vida < 120) {
+	                    vida += 5;
+	                }
+	            } else {
+	                System.out.println("Incorrecto.");
+	                errores++;
+	                vida -= daño;
+	                preguntasFalladas.add(preg10 + " (b)");
+	                if (vida <= 0){
+	                    vida = 0;
+	                    j = 11;
+	                }
+	            }
+	            j++;
+	        break;
+	       
+	    }
+	     }while (j <= 10); 
+	     quiz = false;
+	     int porcentaje = (aciertos*100) /10;
+	System.out.println("========== RESUMEN ===========");
+	            System.out.println("Preguntas contestadas: " + (aciertos+errores) + " de " + preguntas);
+	            System.out.println("Aciertos: " + aciertos + "\n" + "Errores: " + errores);
+	            System.out.println("Porcentaje: " + "%" + porcentaje);
+	            System.out.println("Vida final: " + vida);
+	            if (porcentaje >= 90) {
+	                System.out.println("Resultado: Excelente");
+	            } else if (porcentaje <90 && porcentaje >= 70){
+	                System.out.println("Resultados: Aprobado");
+	            } else {
+	            System.out.println("Resultado: Necesitas repasar");
+	            }
+	            System.out.println("Preguntas en las que te equivocaste:");
+	            for (String pregunta : preguntasFalladas) {
+	                System.out.println("- " + pregunta);
+	            }
+	            
+	      System.out.println("\n" + "¿Quieres volver?" + "\n" + "1. SI === 2. NO");
+	      opcion = sc.nextInt();
+	      
+	      if (opcion == 1){
+	          instructivo = true;
+	          preguntasFalladas.clear();
+	          vida = 120;
+	          aciertos=0;
+	          errores=0;
+	      } else {
+	          return;
+	      }
+	      
+	    }
+	    } while (instructivo == true);
+	    
+	}
+}
